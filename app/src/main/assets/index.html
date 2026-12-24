@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426"><title>Football Pro Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="ball">⚽</div><div><b>FOOTBALL PRO</b><small>MANAGER</small></div></div><button id="installBtn" class="ghost" hidden>Install app</button></header>
+<div class="shell">
+<aside class="sidebar">
+ <button class="nav active" data-page="home">⌂ <span>Dashboard</span></button>
+ <button class="nav" data-page="matches">▣ <span>Matches</span></button>
+ <button class="nav" data-page="competitions">🏆 <span>Competitions</span></button>
+ <button class="nav" data-page="teams">⚑ <span>Teams</span></button>
+ <button class="nav" data-page="players">♟ <span>Players</span></button>
+ <button class="nav" data-page="standings">☷ <span>Standings</span></button>
+ <button class="nav" data-page="statistics">▥ <span>Statistics</span></button>
+ <button class="nav" data-page="settings">⚙ <span>Settings & Backup</span></button>
+</aside>
+<main id="app">
+<section class="page" id="home">
+ <div class="welcome"><div><span class="eyebrow">TOURNAMENT CONTROL CENTER</span><h1>Football overview</h1><p>Manage your competitions from kickoff to champion.</p></div><button class="primary" data-go="competitions">＋ New competition</button></div>
+ <div class="panel" id="adminReport" hidden></div>
+ <div class="metrics" id="metrics"></div>
+ <div class="columns"><div class="panel"><div class="panel-head"><h2>Today's matches</h2><button class="link" data-go="matches">View all</button></div><div id="todayList" class="match-list"></div></div>
+ <div class="panel"><div class="panel-head"><h2>Active competitions</h2><button class="link" data-go="competitions">Manage</button></div><div id="activeList"></div></div></div>
+ <div class="panel"><div class="panel-head"><h2>Recent results</h2></div><div id="recentList" class="match-list"></div></div>
+</section>
+<section class="page" id="competitions" hidden><div class="page-head"><div><span class="eyebrow">TOURNAMENTS</span><h1>Competitions</h1><p>Create leagues, groups and knockout cups.</p></div><button class="primary" id="newComp">＋ Create competition</button></div><div id="competitionList" class="card-grid"></div></section>
+<section class="page" id="teams" hidden><div class="page-head"><div><span class="eyebrow">SQUAD DIRECTORY</span><h1>Teams</h1><p>Register clubs and manage their squads.</p></div><button class="primary" id="newTeam">＋ Add team</button></div><div id="teamList" class="card-grid"></div></section>
+<section class="page" id="players" hidden><div class="page-head"><div><span class="eyebrow">PLAYER DIRECTORY</span><h1>Players</h1><p>Player records and tournament performance.</p></div><button class="primary" id="newPlayer">＋ Add player</button></div><div id="playerList" class="panel"></div></section>
+<section class="page" id="matches" hidden><div class="page-head"><div><span class="eyebrow">FIXTURES & RESULTS</span><h1>Matches</h1><p>Schedule games and record match events.</p></div><div class="actions"><button class="secondary" id="generateFixtures">Generate fixtures</button><button class="primary" id="newMatch">＋ Add match</button></div></div><div class="tabs"><button class="tab active" data-filter="all">All</button><button class="tab" data-filter="today">Today</button><button class="tab" data-filter="upcoming">Upcoming</button><button class="tab" data-filter="played">Results</button></div><div id="matchList" class="match-list"></div></section>
+<section class="page" id="standings" hidden><div class="page-head"><div><span class="eyebrow">COMPETITION TABLE</span><h1>Standings</h1><p>Automatically calculated from completed matches.</p></div><select id="standingComp"></select></div><div id="standingTable" class="panel"></div></section>
+<section class="page" id="statistics" hidden><div class="page-head"><div><span class="eyebrow">PERFORMANCE CENTER</span><h1>Statistics</h1><p>Goals, cards and player leaderboards.</p></div></div><div id="statsContent" class="columns"></div></section>
+<section class="page" id="settings" hidden><div class="page-head"><div><span class="eyebrow">DATA & PREFERENCES</span><h1>Settings</h1><p>Your data is stored on this device.</p></div></div><div class="panel settings"><h2>Backup & restore</h2><p>Copy the backup text and keep it safe. To restore, paste it below.</p><textarea id="backupText" rows="6"></textarea><div class="actions"><button class="primary" id="exportData">Show and copy backup</button><button class="secondary" id="importData">Restore from text</button><button class="danger" id="resetData">Reset all data</button></div><hr><h2>Account</h2><div id="account"></div><hr><h2>About live football data</h2><p>This version manages your own tournaments offline. Real-world live scores require a licensed football data API and an API key; no fictional live scores are displayed.</p></div></section>
+</main></div>
+<nav class="mobile-nav"><button data-page="home">⌂<small>Home</small></button><button data-page="matches">▣<small>Matches</small></button><button data-page="competitions">🏆<small>Cups</small></button><button data-page="teams">⚑<small>Teams</small></button><button data-page="players">♟<small>Players</small></button><button data-page="standings">☷<small>Table</small></button><button data-page="statistics">▥<small>Stats</small></button><button data-page="settings">⚙<small>Settings</small></button></nav>
+<div id="modal" class="modal" hidden><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Add</h2><button id="closeModal" class="x">×</button></div><form id="modalForm"></form></div></div>
+<div id="toast" class="toast"></div>
+<div id="auth" class="modal" hidden></div>
+<script src="logic.js"></script><script src="app.js"></script><script src="config.js"></script><script src="auth.js"></script>
+</body></html>
